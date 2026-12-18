@@ -97,9 +97,9 @@ READYはデプロイ処理の成功を示す確認結果です。ページ表示
 
 - URL は takashima-yuto.com/grow/ です（2026-12-18、本人「launch ではなく、grow に」）。同じ日に一度 /launch/ で公開したので、/launch/ とその下は /grow/ の同じ場所へ移します（`vercel.json` の redirects、恒久的な移動）。caica.tokyo 側の URL は caica.tokyo/launch/ のままです。
 - takashima-yuto.com/grow/ は、北海道で事業をはじめる方への立ち上げサポートのページです。ページの中身はこのリポジトリには置かず、`vercel.json` の rewrites で Vercel プロジェクト `caica-launch`（https://caica-launch.vercel.app/ ）を表示しています。caica.tokyo/launch/ と同じ本体で、本文の正本は caica-inc/caica-workspace のブランチ `claude/cool-euler-2mkvsx` の `docs/osusowake/lp-c/` です。
-- caica.tokyo/launch/ とまったく同じページを出しています。違うのはドメインと、場所の名前（/grow/）だけです（中身について、2026-12-18、本人「中身はそのままでいい。これでいい。ドメインを変えるだけ」）。名前も「カイカ 立ち上げサポート」のままです（名前はまだ相談中）。
+- caica.tokyo/grow/（もとは caica.tokyo/launch/）とまったく同じページを出しています。違うのはドメインと、場所の名前（/grow/）だけです（中身について、2026-12-18、本人「中身はそのままでいい。これでいい。ドメインを変えるだけ」）。名前も「カイカ 立ち上げサポート」のままです（名前はまだ相談中）。
 - caica-workspace 側には、カイカのサイトの4案に合わせた A〜D の見た目と、カイカを外した個人名義の版も作ってありますが、公開していません。出すときの手順は caica-workspace 側の `docs/osusowake/17_個人サイトへの移設_引き継ぎ.md` にあります。
-- 検索で正規とする URL（canonical）は caica.tokyo/launch/ です（本人の判断）。こちらはトップからの入口として使います。
+- 検索で正規とする URL（canonical）は takashima-yuto.com/grow/ です（2026-12-18、本人「データとして正で持たせたいのは個人なので、takashima-yuto.com の方」。それまでは caica.tokyo/launch/）。caica.tokyo/grow/ も同じページを出し、その canonical はこちらを指します。
 - つなぎ方：caica.tokyo（caica-inc/caica-tokyo）の `vercel.json` と同じ形で、場所の名前だけ /grow/ にしています。/grow/ → caica-launch のトップ、/grow/ の下（画像・ロゴ・共有画像）→ caica-launch の同じ場所。ページの中の画像は相対パスなので、/grow/ の下でもそのまま出ます。`trailingSlash: true` で、/grow は /grow/ に移ります（拡張子のあるファイルは移りません）。
 - 本文や見た目を直すときは、caica-workspace 側で直して caica-launch を出しなおします。このリポジトリを触る必要はありません。
 - トップ（`index.html`）には、「カイカ 立ち上げサポート」の段（`#grow`、進め方と経歴のあいだ）、メニューの項目、フッターのリンクを足しました。
@@ -111,7 +111,8 @@ READYはデプロイ処理の成功を示す確認結果です。ページ表示
 - 見た目：立ち上げサポートの CSS（caica-inc/caica-workspace のブランチ `claude/cool-euler-2mkvsx`、`docs/osusowake/lp-c/src/style.css`、コミット eefea49 時点）を `index.html` の中にそのまま入れ、このページ用の部品を末尾に足しています。立ち上げサポート側の CSS を直しても、こちらには自動では入りません。
 - ヘッダー：左に takashima-yuto.com の文字ロゴだけを置きます（名前「高嶌悠人」は添えない。2026-12-18、本人の指示）。
 - 字：英字は Cormorant Garamond の斜体、見出しと読みものは Shippori Mincho、本文は Zen Kaku Gothic New（Google Fonts）。`lang="ja"`。
-- 色の帯の順：ヒーロー（緑）→ はじめまして（白）→ できること（緑）→ ご相談の例（白）→ 関わり方（白）→ 進め方（黒）→ カイカ 立ち上げサポート（緑）→ 経歴（白）→ 株式会社カイカ（緑）→ よくある質問（白）→ お問い合わせ（緑）→ フッター（黒）。
+- 色：地色はライラック #bdb4d8（地色の上の補足文字 #3a3548、ダークモードの地色 #2b2638）。法人（caica.tokyo、淡い緑 #c6d3be）と個人を色で分けるため（2026-12-18、本人の依頼）。値は立ち上げサポートの style.css の `:root[data-site=ty]` と同じで、このページは `<html data-site="ty">` でそれを使います。/grow/ も takashima-yuto.com で開いたときは同じライラックになります（caica.tokyo/grow/ は緑のまま）。ファビコン（favicon.svg・favicon.ico・apple-touch-icon.png）も、形はそのままで地色をライラックにしました（読み込みの印は ?v=sun-lilac-1）。
+- 色の帯の順：ヒーロー（色）→ はじめまして（白）→ できること（緑）→ ご相談の例（白）→ 関わり方（白）→ 進め方（黒）→ カイカ 立ち上げサポート（緑）→ 経歴（白）→ 株式会社カイカ（緑）→ よくある質問（白）→ お問い合わせ（緑）→ フッター（黒）。
 - 動き：冒頭の幕（名前を出してから幕を上げる演出）と、動きを止めるボタンはやめました。立ち上げサポートと同じく、ヒーローの円がゆっくり現れ、ブロックはスクロールで現れます。OS で動きを減らす設定にしている方には、動かさずに出します。
 - 文体：caica-workspace の `docs/osusowake/00_文体メモ.md` に合わせて、本文を書き直しました。自分のことは「わたし」、ですます調で、決めごとは「一緒に決めましょう」のように歩み寄る書き方にしています。「支援」など、メモで使わないとした言葉は使っていません。見出しとリード文は、文節のキリで2行に改行しています。
 - 事実はそのままです：経歴、学歴・職歴・競技歴、書籍の一覧、関わり方の目安（回数・時間）、費用と契約の条件（月単位・翌月から終えられる・違約金なし・秘密保持契約）、返信の目安（1〜2営業日）は変えていません。
