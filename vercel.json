@@ -1,12 +1,24 @@
 {
   "trailingSlash": true,
-  "rewrites": [
+  "redirects": [
     {
       "source": "/launch/",
-      "destination": "https://caica-launch.vercel.app/"
+      "destination": "/grow/",
+      "permanent": true
     },
     {
       "source": "/launch/:path+",
+      "destination": "/grow/:path+",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/grow/",
+      "destination": "https://caica-launch.vercel.app/"
+    },
+    {
+      "source": "/grow/:path+",
       "destination": "https://caica-launch.vercel.app/:path+"
     }
   ]
