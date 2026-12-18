@@ -1,0 +1,8 @@
+{
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/launch/", "destination": "https://caica-launch.vercel.app/personal/" },
+    { "source": "/launch/:design(a|b|c|d)/", "destination": "https://caica-launch.vercel.app/personal/:design" },
+    { "source": "/launch/:path+", "destination": "https://caica-launch.vercel.app/:path+" }
+  ]
+}
