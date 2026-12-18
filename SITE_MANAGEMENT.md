@@ -95,9 +95,10 @@ READYはデプロイ処理の成功を示す確認結果です。ページ表示
 
 ## 立ち上げサポート（/launch/）をつなぐ（2026-12-18）
 
-- takashima-yuto.com/launch/ は、北海道で事業をはじめる方への立ち上げサポート（本人の個人の取り組み）のページです。ページの中身はこのリポジトリには置かず、`vercel.json` の rewrites で Vercel プロジェクト `caica-launch`（https://caica-launch.vercel.app/ ）を表示しています。caica.tokyo/launch/ と同じ本体で、本文の正本は caica-inc/caica-workspace のブランチ `claude/cool-euler-2mkvsx` の `docs/osusowake/lp-c/` です。
-- 名前・ロゴ・本文は caica.tokyo/launch/ と同じ「カイカ 立ち上げサポート」です（2026-12-18、本人「一旦はそろえておいて」。名前はまだ相談中で、caica-workspace 側の設定ひとつで、カイカを外した個人名義に切り替えられます）。見た目はカイカのサイトの4案に合わせて A〜D の4つがあり、/launch/ を開くとどれかがランダムに出ます。/launch/a/〜/launch/d/ で個別に見られます。
+- takashima-yuto.com/launch/ は、北海道で事業をはじめる方への立ち上げサポートのページです。ページの中身はこのリポジトリには置かず、`vercel.json` の rewrites で Vercel プロジェクト `caica-launch`（https://caica-launch.vercel.app/ ）を表示しています。caica.tokyo/launch/ と同じ本体で、本文の正本は caica-inc/caica-workspace のブランチ `claude/cool-euler-2mkvsx` の `docs/osusowake/lp-c/` です。
+- caica.tokyo/launch/ とまったく同じページを出しています。違うのはドメインだけです（2026-12-18、本人「中身はそのままでいい。これでいい。ドメインを変えるだけ」）。名前も「カイカ 立ち上げサポート」のままです（名前はまだ相談中）。
+- caica-workspace 側には、カイカのサイトの4案に合わせた A〜D の見た目と、カイカを外した個人名義の版も作ってありますが、公開していません。出すときの手順は caica-workspace 側の `docs/osusowake/17_個人サイトへの移設_引き継ぎ.md` にあります。
 - 検索で正規とする URL（canonical）は caica.tokyo/launch/ です（本人の判断）。こちらはトップからの入口として使います。
-- つなぎ方：/launch/ → caica-launch の `personal/`、/launch/a/〜/launch/d/ → `personal/a`〜`personal/d`、それ以外の /launch/ の下（画像・ロゴ・共有画像）→ caica-launch の同じ場所。`trailingSlash: true` で、/launch は /launch/ に移ります（拡張子のあるファイルは移りません）。
+- つなぎ方：caica.tokyo（caica-inc/caica-tokyo）の `vercel.json` と同じです。/launch/ → caica-launch のトップ、/launch/ の下（画像・ロゴ・共有画像）→ caica-launch の同じ場所。`trailingSlash: true` で、/launch は /launch/ に移ります（拡張子のあるファイルは移りません）。
 - 本文や見た目を直すときは、caica-workspace 側で直して caica-launch を出しなおします。このリポジトリを触る必要はありません。
 - トップ（`index.html`）には、「カイカ 立ち上げサポート」の段（`#launch`、進め方と経歴のあいだ）、メニューの項目、フッターのリンクを足しました。
